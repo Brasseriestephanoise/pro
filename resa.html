@@ -44,6 +44,9 @@ textarea{min-height:70px;resize:vertical}
 .rec{background:#F3F5F2;border-radius:10px;padding:12px 14px;margin-top:10px}
 .rgpd{font-size:12.5px;color:#6B7771;margin-top:14px}
 .mut{color:#6B7771;font-size:14px}
+.demi{background:#FAC84D;color:#000;font-weight:700;font-size:22px;line-height:1.3;text-align:center;padding:14px 12px;margin:0}
+.prixsb{font-weight:700;margin:2px 0 10px}
+.alc{font-size:12px;margin-top:6px}
 .ld{text-align:center;padding:80px 20px;color:#5E6B64}
 footer{text-align:center;font-size:13px;color:#6B7771;padding:10px 16px}
 .slow{background:#FFF8E6;border:1px solid #F2D58A;border-radius:12px;padding:12px 14px;margin:14px 12px;font-size:15px}.slow button{margin-left:8px;border:1px solid #C7D1CB;background:#fff;border-radius:8px;padding:6px 10px;font-size:14px}
@@ -61,6 +64,7 @@ var EVS=window.__EVS||{},LK="resa_"+EID+(Q.get("t")==="1"?"_t":""),C0=null;try{C
 var EV0=EVS[EID]||(C0&&C0.ev&&Date.now()-C0.at<864e5?C0.ev:null);if(EV0){EV0=Object.assign({},EV0,{left:null});}
 var S={D:EV0?{ev:EV0,me:null}:null,live:false,slow:0,f:{n:"1",vg:"0",nom:"",prenom:"",tel:"",email:"",com:"",actus:false},busy:false,err:"",done:null,edit:false,cx:false};
 var $=function(s){return document.querySelector(s);};
+var SB=EID==="sainte-barbe-2026-portes-ouvertes",SBP="16 € – repas + un demi de Sainte-Barbe ou un soft compris";
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function eur(x){x=Math.round(Number(x||0)*100)/100;return x.toFixed(2).replace(".",",").replace(",00","")+" €";}
 function cap(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s;}
@@ -71,12 +75,12 @@ function load(n){n=n||0;var ctl=window.AbortController?new AbortController():nul
 function telOk(t){var d=String(t||"").replace(/[^\d+]/g,"");if(/^\+33\d{9}$/.test(d))d="0"+d.slice(3);return /^0[1-9]\d{8}$/.test(d);}
 function opts(a,b,v){var h="";for(var i=a;i<=b;i++)h+='<option value="'+i+'"'+(String(i)===String(v)?" selected":"")+'>'+i+'</option>';return h;}
 function imgB(u){return String(u||"").replace(/=w\d+$/,"");}
-function head(e){var b=imgB(e.img);return(b?'<img class="ban" src="'+esc(b)+'=w1000" srcset="'+esc(b)+'=w1000 1000w, '+esc(b)+'=w1600 1600w" sizes="(max-width:640px) 100vw, 640px" width="1920" height="1005" alt="" fetchpriority="high">':"")+head2(e);}
+function head(e){var b=imgB(e.img);return(b?'<img class="ban" src="'+esc(b)+'=w1000" srcset="'+esc(b)+'=w1000 1000w, '+esc(b)+'=w1600 1600w" sizes="(max-width:640px) 100vw, 640px" width="1920" height="1005" alt="" fetchpriority="high">':"")+(SB?'<div class="demi">🍺 Un demi de Sainte-Barbe compris (ou un soft) pour chaque menu !</div>':"")+head2(e);}
 function head2(e){return '<div class="top"><h1>'+esc(e.titre)+'</h1><div class="when">'+esc(cap(e.dateFr))+(e.horaire?" · "+esc(e.horaire):"")+'</div>'+(e.lieu?'<div class="where">📍 '+esc(e.lieu)+'</div>':"")
  +(e.st==="ouvert"&&e.left==null?'<div class="left">Repas disponibles : …</div>':e.st==="ouvert"&&e.left>0?'<div class="left'+(e.left<=10?" lo":"")+'">'+(e.left<15?'Plus que ':'')+e.left+' repas disponible'+(e.left>1?"s":"")+'</div>':"")+'</div>';}
 function form(e,wait){var f=S.f,mx=wait||e.left==null?e.max:Math.min(e.max,Math.max(1,e.left)),n=Math.min(Number(f.n)||1,mx);f.n=String(n);if(Number(f.vg)>n)f.vg=String(n);
  return '<div class="card" id="fm"><h2>'+(wait?"Inscription sur la liste d’attente":"Réserver mon repas")+'</h2>'+(wait?'<div class="full">Complet – inscription sur liste d’attente. Nous vous écrirons si une place se libère.</div>':"")
- +'<div class="row2"><label>Nombre de repas<select data-f="n">'+opts(1,mx,f.n)+'</select></label>'+(e.vege?'<label>Dont végétariens<select data-f="vg">'+opts(0,n,f.vg)+'</select></label>':"<span></span>")+'</div>'
+ +(SB?'<div class="prixsb">Prix par repas : '+SBP+'</div>':"")+'<div class="row2"><label>Nombre de repas<select data-f="n">'+opts(1,mx,f.n)+'</select></label>'+(e.vege?'<label>Dont végétariens<select data-f="vg">'+opts(0,n,f.vg)+'</select></label>':"<span></span>")+'</div>'
  +'<div class="row2"><label>Nom<input data-f="nom" autocomplete="family-name" maxlength="60" value="'+esc(f.nom)+'"></label><label>Prénom<input data-f="prenom" autocomplete="given-name" maxlength="60" value="'+esc(f.prenom)+'"></label></div>'
  +'<label>Téléphone<input data-f="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="06 12 34 56 78" value="'+esc(f.tel)+'"></label>'
  +'<label>E-mail (pour la confirmation)<input data-f="email" type="email" inputmode="email" autocomplete="email" maxlength="120" value="'+esc(f.email)+'"></label>'
@@ -86,7 +90,7 @@ function form(e,wait){var f=S.f,mx=wait||e.left==null?e.max:Math.min(e.max,Math.
  +(S.err?'<div class="err">'+esc(S.err)+'</div>':"")
  +'<button class="big" id="go"'+(S.busy?" disabled":"")+'>'+(S.busy?"Envoi…":wait?"M’inscrire sur la liste d’attente":"Réserver "+n+" repas"+(e.prix?" · "+eur(n*e.prix)+" à régler "+esc(e.pay||"sur place"):""))+'</button>'
  +'<p class="rgpd">Vos données (nom, prénom, téléphone, e-mail, commentaire) servent uniquement à gérer votre réservation : confirmation, rappel la veille, accueil le jour J. Responsable : La Brasserie Stéphanoise, 15 rue Buffon, 42100 Saint-Étienne. Elles sont conservées 3 ans après l’événement, puis anonymisées. Si vous cochez la case, votre e-mail est ajouté à notre liste d’actualités (désinscription en un clic dans chaque mail). Pour consulter, corriger ou supprimer vos données : contact@labrasseriestephanoise.com.</p></div>';}
-function recap(e,m){return '<div class="rec"><b>'+m.n+' repas</b>'+(e.vege&&m.vg?" dont "+m.vg+" végétarien"+(m.vg>1?"s":""):"")+(e.prix?"<br>"+eur(m.du)+" à régler "+esc(e.pay||"sur place"):"")+'<br>Au nom de '+esc(m.prenom+" "+m.nom)+'<br><span class="mut">'+esc(m.tel)+" · "+esc(m.email)+'</span>'+(m.com?'<br><span class="mut">'+esc(m.com)+'</span>':"")+'</div>';}
+function recap(e,m){return '<div class="rec"><b>'+m.n+' repas</b>'+(e.vege&&m.vg?" dont "+m.vg+" végétarien"+(m.vg>1?"s":""):"")+(e.prix?"<br>"+eur(m.du)+" à régler "+esc(e.pay||"sur place")+(SB?'<br><span class="mut">'+m.n+' × '+SBP+'</span>':""):"")+'<br>Au nom de '+esc(m.prenom+" "+m.nom)+'<br><span class="mut">'+esc(m.tel)+" · "+esc(m.email)+'</span>'+(m.com?'<br><span class="mut">'+esc(m.com)+'</span>':"")+'</div>';}
 function mine(e,m){var t={ok:"✓ Votre réservation est confirmée",attente:"Vous êtes sur la liste d’attente",annulee:"Cette réservation est annulée"}[m.st]||"";
  var h='<div class="card">'+(S.done?'<div class="ok">'+esc(S.done)+'</div>':"")+'<h2>'+esc(t)+'</h2>'+(m.st!=="annulee"?recap(e,m):"");
  if(m.canActus)h+='<div class="ok" style="margin-top:12px">Vous avez demandé à recevoir nos actualités.</div><button class="big" id="actok">Confirmer mon inscription aux actualités</button>';
@@ -98,7 +102,8 @@ function mine(e,m){var t={ok:"✓ Votre réservation est confirmée",attente:"Vo
  return h+(S.err?'<div class="err">'+esc(S.err)+'</div>':"")+'</div>';}
 function slowH(){return S.slow?'<div class="slow">'+(S.slow<3?"Connexion lente, on réessaie…":"Le serveur ne répond pas pour le moment.")+'<button id="retry">Réessayer</button></div>':"";}
 function render(){var D=S.D;if(S.fatal&&!D){$("#app").innerHTML='<p class="ld">'+esc(S.fatal)+'</p>';return;}if(!D){$("#app").innerHTML=slowH()+'<p class="ld">Chargement…</p>';return;}var e=D.ev,m=D.me,h=head(e)+slowH();
- if(e.texte)h+='<div class="card txt">'+esc(e.texte)+'</div>';if(e.infos)h+='<div class="info">'+esc(e.infos)+'</div>';
+ var tx=e.texte||"",inf=e.infos||"";if(SB){tx=tx.replace("repas stéphanois – 16 €","repas stéphanois – "+SBP);inf=inf.replace("16 € par personne",SBP);}
+ if(tx)h+='<div class="card txt">'+esc(tx)+'</div>';if(inf)h+='<div class="info">'+esc(inf)+'</div>';
  if(D.bad)h+='<div class="card"><div class="err" style="margin:0">Ce lien de réservation n’est plus valable. Vous pouvez faire une nouvelle réservation ci-dessous, ou appeler la brasserie.</div></div>';
  if(TOK&&!S.live&&!m)h+='<div class="card"><p class="mut">Chargement de votre réservation…</p></div>';
  else if(m&&!S.edit&&!S.newR)h+=mine(e,m);
@@ -106,7 +111,7 @@ function render(){var D=S.D;if(S.fatal&&!D){$("#app").innerHTML='<p class="ld">'
  else if(e.st==="ouvert")h+=form(e,e.left!=null&&e.left<=0);
  else if(e.st==="brouillon")h+='<div class="card closed">Les réservations ne sont pas encore ouvertes.</div>';
  else h+='<div class="card closed">Les réservations sont closes, vous pouvez venir pour les visites et la dégustation.</div>';
- h+='<footer>La Brasserie Stéphanoise · 15 rue Buffon, 42100 Saint-Étienne · 06 58 72 68 09</footer>';
+ h+='<footer>La Brasserie Stéphanoise · 15 rue Buffon, 42100 Saint-Étienne · 06 58 72 68 09<div class="alc">L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</div></footer>';
  var a=document.activeElement,k=a&&a.getAttribute?a.getAttribute("data-f"):null,ss=null;try{ss=a.selectionStart;}catch(x){}
  $("#app").innerHTML=h;
  if(k){var el=document.querySelector('[data-f="'+k+'"]');if(el){el.focus({preventScroll:true});try{if(ss!=null)el.setSelectionRange(ss,ss);}catch(x){}}}}
